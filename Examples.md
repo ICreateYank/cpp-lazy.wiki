@@ -15,8 +15,8 @@
 - [TakeEvery](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#takeevery)
 - [Unique](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#unique)
 - [Zip](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip)
-- [To container]()
-- [FunctionTools]()
+- [To container](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#tocontainer)
+- [FunctionTools](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#functiontools)
   - [Mean]()
   - [Median]()
   - [Sum to]()
@@ -336,3 +336,7 @@ for (std::tuple<int&, int&> tup : lz::zip(a, b)) {
 // 2 2
 // 3 3
 ```
+
+## To container
+
+## Function tools
