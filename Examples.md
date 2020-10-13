@@ -577,7 +577,7 @@ for (char c : lz::reverse(s)) {}
 ```
 
 ### Concat as string view
-```
+```cpp
 std::string world = "world ";
 auto concat = lz::concatAsStringView("hello ", world, "what's ", "Up");
 // concat == "hello world what's Up", use .toString() to convert or...
