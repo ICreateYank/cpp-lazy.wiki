@@ -18,23 +18,24 @@
 - [To container](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#to-container)
 - [FunctionTools](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#function-tools)
   - [Mean](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#mean)
-  - [Median]()
-  - [Sum to]()
-  - [Unlines]()
-  - [Lines]()
-  - [Transform accumulate (< C++ 17 only)]()
-  - [Pairwise]()
-  - [Zip with]()
-  - [As]()
-  - [First or default]()
-  - [Last or default]()
-  - [Position]()
-  - [FilterMap]()
-  - [String replace]()
-  - [Concat as string view (C++17 or higher)]()
-  - [Last, first]()
-  - [length, isEmpty]()
-  - [Contains]()
+  - [Median](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#median)
+  - [Sum to](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#sum-to)
+  - [Unlines](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#unlines)
+  - [Lines](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#lines)
+  - [Transform accumulate (< C++ 17 only)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#transform-accumulate)
+  - [Pairwise](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#pairwise)
+  - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
+  - [As](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#as)
+  - [First or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#first-or-default)
+  - [Last or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-or-default)
+  - [Position](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#position)
+  - [Filter map](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#filter-map)
+  - [String replace](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#string-replace)
+  - [Reverse](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#reverse)
+  - [Concat as string view (C++17 or higher)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concat-as-string-view)
+  - [Last, first](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-first)
+  - [length, isEmpty](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#length-isempty)
+  - [Contains](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#contains)
 
 ## Affirm
 Checks the whole sequence for `predicate`. If predicate returns false, the exception given as parameter is thrown:
@@ -410,4 +411,200 @@ for (std::pair<char, char> pair : map) {
 
 ## Function tools
 ### Mean
-### 
+```cpp
+std::vector<int> ints = {1, 2, 3, 4};
+double avg = lz::mean(ints); // avg == (1. + 2. + 3. + 4.) / 4.)
+```
+
+### Median
+```cpp
+std::vector<int> ints = {1, 2, 3, 4};
+double median = lz::median(ints); // median == (2 + 3) / 2.)
+```
+
+### Sum to
+```cpp
+lz::sumTo(4) // == 10
+lz::sumTo(5, 10) // == 45
+lz::sumTo(4, 10) // == 49
+lz::sumTo(-4) // == -10
+lz::sumTo(-4, 3) // == -4
+lz::sumTo(-4, -10) // == -49
+lz::sumTo(-10, -20) // == -165
+```
+
+### Unlines
+```cpp
+std::vector<std::string> strings = {"hello", "world", "what's", "up"};
+auto unlines = lz::unlines(strings).toString(); // unlines == "hello\nworld\nwhat's\nup"
+```
+
+### Lines
+```cpp
+std::string string = "aa\nbb\nbb";
+auto lines = lz::lines(string).toVector(); // lines == std::vector<std::string>{"aa", "bb", "bb"}
+```
+
+### Transform accumulate
+If you have C++ 17 or less, you can use this function aswell, otherwise it will be deprecated (use std::transform_reduce)
+```cpp
+std::vector<std::string> s = {"hello", "world", "!"};
+size_t totalSize = lz::transAccumulate(s, 0U, [](size_t i, const std::string& s) {
+    return i + s.size();
+}); // totalSize == 11
+```
+
+### Pairwise
+```cpp
+std::vector<int> ints = {1, 2, 3, 4};
+auto x = lz::pairwise(ints);
+// x.toVector() == std::vector<std::tuple<int, int>>{std::make_tuple(1, 2), std::make_tuple(2, 3), std::make_tuple(3, 4)}
+for (std::tuple<int, int> curNext: x) {
+    // std::get<0>(curNext) == current, std::get<1>(curNext) == neighbour of current
+}
+```
+
+### Zip with
+```cpp
+auto x = {1, 2, 3, 4};
+auto y = {1.1, 2.2, 3.3, 4.4};
+auto zipped = lz::zipWith([](int i, double j) { 
+    return i * j; 
+}, x, y);
+zipped == {1.1, 4.4, 9.9, 17.6};
+```
+
+### As
+```cpp
+auto floats = lz::as<float>(ints);
+// floats == {1., 2., 3., 4.}
+```
+
+### First or default
+Returns the first occurence in a sequence, given either by a search value or search predicate.
+```cpp
+std::vector<std::string> s = {"hello world!", "what's up"};
+std::string toFind = "hel";
+std::string def = "default";
+
+toFind = lz::firstOrDefault(s, toFind, def);
+// toFind == "default"
+        
+toFind = lz::firstOrDefault(s, toFind, def);
+// toFind == "hello world!"
+
+def = ' ';
+toFind = lz::firstOrDefaultIf(s, [](const std::string& s) {
+    return s.find('!') != std::string::npos;
+}, def);
+// toFind == "hello world!"
+
+toFind = lz::firstOrDefaultIf(s, [](const std::string& s) {
+    return s.find('z') != std::string::npos;
+}, "default");
+// toFind == "default"
+```
+
+### Last or default
+Returns the last occurence in a sequence, given either by a search value or search predicate.
+```cpp
+std::vector<std::string> s = {"hello world", "what's up", "\'\'"};
+std::string toFind = "hel";
+std::string def = "default";
+
+toFind = lz::lastOrDefault(s, toFind, def);
+// toFind == "default"
+
+toFind = lz::lastOrDefaultIf(s, [](const std::string& s) {
+    return s.find('\'') != std::string::npos;
+}, def);
+// toFind == "\'\'", toFind != "what's up"
+
+toFind = lz::lastOrDefaultIf(s, [](const std::string& s) {
+    return lz::contains(s, 'q');
+}, def);
+// toFind == "default"
+```
+
+### Position
+```cpp
+std::vector<char> c = {'a', 'b', 'c', 'd'};
+std::size_t pos = lz::indexOf(c, 'b');
+// pos == 1
+
+pos = lz::indexOf(c, 'e');
+// pos == lz::npos
+
+std::vector<std::string> strings = {"hello", "world"};
+pos = lz::indexOfIf(strings, [](const std::string& s) {
+    return s.find('o') != std::string::npos;
+});
+// pos == 0
+
+pos = lz::indexOfIf(strings, [](const std::string& s) {
+    return s.find('q') != std::string::npos;
+});
+// pos == lz::npos
+```
+
+### Filter map
+```cpp
+std::string s = "123,d35dd";
+auto f = lz::filterMap(s, 
+                       [](const char c) { return static_cast<bool>(std::isdigit(c)); }, // if this is true...
+                       [](const char c) { return static_cast<int>(c - '0'); }); // return this
+// f == { 1, 2, 3, 3, 5 };
+```
+
+### String replace
+```cpp
+std::string myString = "picture.jpg";
+lz::strReplace(myString, ".jpg", ".jpeg");
+// myString == "picture.jpeg"
+// myString.length() == std::strlen("picture.jpeg")
+
+myString = "picture.png.png";
+lz::strReplaceAll(myString, ".png", ".jpeg");
+// myString == "picture.jpeg.jpeg"
+// myString.length() == std::strlen("picture.jpeg.jpeg")
+```
+
+### Reverse
+```cpp
+std::string s = "hello";
+// lz::reverse(s) == "olleh", use .toString() to convert or...
+for (char c : lz::reverse(s)) {}
+```
+
+### Concat as string view
+```
+std::string world = "world ";
+auto concat = lz::concatAsStringView("hello ", world, "what's ", "Up");
+// concat == "hello world what's Up", use .toString() to convert or...
+for (char c : concat) {}
+```
+
+### Last first
+```cpp
+std::vector<int> vec = {1, 3, 5, 7, 9};
+lz::first(vec) // == 1
+lz::last(vec) // == 9
+```
+
+### Length isEmpty
+```cpp
+std::vector<int> vec = {1, 3, 5, 7, 9};
+auto filterEven = lz::filter(vec, [](const int i) { return i % 2 == 0; }); // Take all even numbers
+auto filterUneven = lz::filter(vec, [](const int i) { return i % 2 != 0; }); // take all uneven numbers
+
+lz::length(filterEven) // == 0
+lz::isEmpty(filterEven) // true
+// lz::length(filterUneven) == vec.size()
+```
+### Contains
+Do not use contains for `std::string`, unless you want to use parallel search (C++17). Instead use `std::string::find`. It does work however, `std::string::find` tends to be more optimized for strings rather than `std::find`.
+```cpp
+auto x = {1, 2, 3, 4};
+lz::contains(x, 4) // true
+lz::contains(s, 5) // false
+```
