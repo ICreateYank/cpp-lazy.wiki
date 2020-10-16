@@ -606,5 +606,5 @@ Do not use contains for `std::string`, unless you want to use parallel search (C
 ```cpp
 auto x = {1, 2, 3, 4};
 lz::contains(x, 4) // true
-lz::contains(s, 5) // false
+lz::contains(x, 5) // false
 ```
