@@ -466,6 +466,7 @@ for (std::tuple<int, int> curNext: x) {
 ```
 
 ### Zip with
+Equivalent of `lz::map` but with multiple containers.
 ```cpp
 auto x = {1, 2, 3, 4};
 auto y = {1.1, 2.2, 3.3, 4.4};
