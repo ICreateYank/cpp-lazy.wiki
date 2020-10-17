@@ -36,6 +36,7 @@
   - [Last, first](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-first)
   - [length, isEmpty](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#length-isempty)
   - [Contains](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#contains)
+  - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
 
 ## Affirm
 Checks the whole sequence for `predicate`. If predicate returns false, the exception given as parameter is thrown:
@@ -607,4 +608,13 @@ Do not use contains for `std::string`, unless you want to use parallel search (C
 auto x = {1, 2, 3, 4};
 lz::contains(x, 4) // true
 lz::contains(x, 5) // false
+```
+
+### Select
+Selects given elements from `iterable` if corresponding `selector` index is `true`, or convertible to `true`.
+```cpp
+auto range = lz::range(10); // { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
+auto selectors = { true, false, true, false, true, false, true, false, true, false };
+auto selected = lz::select(range, selectors);
+// selected == { 0, 2, 4, 6, 8 }
 ```
