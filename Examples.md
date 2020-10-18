@@ -24,7 +24,7 @@
   - [Lines](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#lines)
   - [Transform accumulate (< C++ 17 only)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#transform-accumulate)
   - [Pairwise](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#pairwise)
-  - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
+  - [Map many](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#map-many)
   - [As](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#as)
   - [First or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#first-or-default)
   - [Last or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-or-default)
@@ -465,12 +465,12 @@ for (std::tuple<int, int> curNext: x) {
 }
 ```
 
-### Zip with
+### Map many
 Equivalent of `lz::map` but with multiple containers.
 ```cpp
 auto x = {1, 2, 3, 4};
 auto y = {1.1, 2.2, 3.3, 4.4};
-auto zipped = lz::zipWith([](int i, double j) { 
+auto zipped = lz::mapMany([](int i, double j) { 
     return i * j; 
 }, x, y);
 zipped == {1.1, 4.4, 9.9, 17.6};
