@@ -447,7 +447,7 @@ auto lines = lz::lines(string).toVector(); // lines == std::vector<std::string>{
 ```
 
 ### Transform accumulate
-If you have C++ 17 or less, you can use this function aswell, otherwise it will be deprecated (use std::transform_reduce)
+If you have less than C++17, you can use this function, otherwise it will be deprecated (use `std::transform_reduce`)
 ```cpp
 std::vector<std::string> s = {"hello", "world", "!"};
 size_t totalSize = lz::transAccumulate(s, 0U, [](size_t i, const std::string& s) {
