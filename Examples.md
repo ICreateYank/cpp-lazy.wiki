@@ -60,7 +60,7 @@ int result = lz::toIter(arr) // Make an iter chain view object
 ### Example 2
 ```cpp
 constexpr int size = 16;
-std::array<int, size> lz::repeat(1, size).toArray<size>(); // Creates an array of 16 ones
+std::array<int, size> arr = lz::repeat(1, size).toArray<size>(); // Creates an array of 16 ones
 
 bool isAllSame = lz::toIter(arr) // Make an iter chain view object
         .affirm(std::string("Sequence is not 1"), [](int i) { return i == 1; }) // If i is not 1, "Sequence is not 1" is thrown
