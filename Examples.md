@@ -1,4 +1,5 @@
 # Examples
+- [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#affirm)
 - [Affirm](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#affirm)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
@@ -37,6 +38,39 @@
   - [Contains](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#contains)
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
 
+## Chaining
+For this feature, one must `#include <Lz/Lz.hpp>`. The following examples don't do anything special, but it's to give you an idea of how they work.
+### Example 1
+```cpp
+constexpr int size = 16;
+std::array<int, size> arr = lz::range(size).toArray<size>(); // Creates an array of [0, 16)
+std::array<int, size> arr2 = lz::range(size).toArray<size>(); // Creates an array of [0, 16)
+int result = lz::toIter(arr) // Make an iter chain view object
+        .as<int&>() // Convert every item in the array to an int& (which basically is already the case, but could be as<float>() as well)
+        .map([](int& i) -> int& { return i; }) // Map every item in the array, return a reference to the item
+        .forEach([x = 0](int& i) mutable { i = x++;}) // Overwrite every item in the sequence generated so far with a counter from [0, 32)
+        .zip(arr2) // Zip array 2, creating a tuple as its next value type
+        .map([](std::tuple<int, int> tup) { return std::get<0>(tup); }) // the previous iterator gave us a tuple as value type, return the first value
+        .concat(arr2) // concatenates another sequence, making the sequence arr + arr 2 (a size of 16 * 2) in total
+        .foldl(0, [](int acc, int next) { return acc + next; }); // sum all the elements using a left fold on the concatted sequence
+// This is equivalent to 1 + 2 + 3 + 4 + .. 16 + 1 + 2 + 3 + 4 + .. 16, because we just concatted arr2.
+// result == 240
+```
+
+### Example 2
+```cpp
+constexpr int size = 16;
+std::array<int, size> lz::repeat(1, size).toArray<size>(); // Creates an array of 16 ones
+
+bool isAllSame = lz::toIter(arr) // Make an iter chain view object
+        .affirm(std::string("Sequence is not 1"), [](int i) { return i == 1; }) // If i is not 1, "Sequence is not 1" is thrown
+        .take(size) // take 16 items
+        .takeWhile([](int i) { return i == 1; }) // take while 1 is equal to 1 (always the case)
+        .dropWhile([](int i) { return i != 1; }) // drop while 1 is not equal to 1 (never the case)
+        .enumerate() // Create a pair where the .first is the corresponding index and .second is the element itself
+        .all([](std::pair<int, int> i) { return i.second == 1; }); // Folds the sequence that returns whether all elements are equal to 1
+// isAllSame == true
+```
 ## Affirm
 Checks the whole sequence for `predicate`. If predicate returns false, the exception given as parameter is thrown:
 ```cpp
