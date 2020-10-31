@@ -5,6 +5,7 @@
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
 - [Except](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#except)
 - [Filter](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#filter)
+- [Flatten](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#flatten)
 - [Generate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#generate)
 - [Join](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#join)
 - [Map](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#map)
@@ -161,6 +162,23 @@ std::cout << filter << '\n';
 for (int i : filter) {
     // Process i...
 }
+```
+
+## Flatten
+This iterator can flatten any dimensional iterable. From 1D to 2D to 3D to 16D.
+```cpp
+std::vector<std::vector<int>> vec = {{1,2,3},{},{4,5,6}};
+for (int i : lz::flatten(vec)) {
+    // process i
+} // output = 1 2 3 4 5 6
+
+// Or, combine it with some other iterator
+auto mapper = lz::map(vec, [](const std::vector<int>& v) -> const std::vector<int>& {
+    return v; // dummy value
+});
+for (int i : lz::flatten(mapper)) {
+    // process i
+} // output = 1 2 3 4 5 6
 ```
 
 ## Generate
