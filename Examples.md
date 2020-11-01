@@ -38,6 +38,7 @@
   - [length, isEmpty](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#length-isempty)
   - [Contains](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#contains)
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
+  - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
 
 ## Chaining
 For this feature, one must `#include <Lz/Lz.hpp>`. The following examples don't do anything special, but it's to give you an idea of how they work.
@@ -658,4 +659,16 @@ auto range = lz::range(10); // { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
 auto selectors = { true, false, true, false, true, false, true, false, true, false };
 auto selected = lz::select(range, selectors);
 // selected == { 0, 2, 4, 6, 8 }
+```
+
+### Zip with
+Zips n containers and applies the function given as argument, containing each of the contains' value types:
+```cpp
+std::vector<int> v = {1,2,3};
+std::vector<int> v2 = {1,2,3};
+
+auto zipper = lz::zipWith([](int a, int b) { // a = v[n], b = v2[n]
+    return a + b;
+}, v, v2).toVector();
+// zipper == std::vector<int>{2,4,6}
 ```
