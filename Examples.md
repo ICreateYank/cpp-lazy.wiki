@@ -50,7 +50,7 @@ std::array<int, size> arr2 = lz::range(size).toArray<size>(); // Creates an arra
 int result = lz::toIter(arr) // Make an iter chain view object
         .as<int&>() // Convert every item in the array to an int& (which basically is already the case, but could be as<float>() as well)
         .map([](int& i) -> int& { return i; }) // Map every item in the array, return a reference to the item
-        .forEach([x = 0](int& i) mutable { i = x++;}) // Overwrite every item in the sequence generated so far with a counter from [0, 32)
+        .forEach([x = 0](int& i) mutable { i = x++;}) // Overwrite every item in the sequence generated so far with a counter from [0, 16)
         .zip(arr2) // Zip array 2, creating a tuple as its next value type
         .map([](std::tuple<int, int> tup) { return std::get<0>(tup); }) // the previous iterator gave us a tuple as value type, return the first value
         .concat(arr2) // concatenates another sequence, making the sequence arr + arr 2 (a size of 16 * 2) in total
