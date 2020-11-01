@@ -101,7 +101,7 @@ This iterator can be used to merge two or more containers together. The size of 
 std::array<int, 4> a{1, 2, 3, 4};
 std::array<int, 4> b{5, 6, 7, 8};
 
-const auto concat = lz::concat(a, b);
+auto concat = lz::concat(a, b);
 std::cout << concat << '\n';
 // Output: 1 2 3 4 5 6 7 8
 for (int i : concat) {
@@ -113,7 +113,7 @@ std::cout << '\n';
 std::array<int, 4> c{9, 10, 11, 12};
 std::array<int, 4> d{13, 14, 15, 16};
 
-const auto concat2 = lz::concat(a, b, c, d);
+auto concat2 = lz::concat(a, b, c, d);
 std::cout << concat2 << '\n';
 // Output: 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16
 for (int i : concat2) {
@@ -156,7 +156,7 @@ for (int i : lz::except(values, toExcept)) {
 Filters out elements given by a function predicate
 ```cpp
 std::vector<int> toFilter = {1, 2, 3, 4, 5, 6};
-const auto filter = lz::filter(toFilter, [](const int i) { return i % 2 == 0; });
+auto filter = lz::filter(toFilter, [](const int i) { return i % 2 == 0; });
 std::cout << filter << '\n';
 // Output: 2 4 6
 for (int i : filter) {
@@ -190,7 +190,7 @@ constexpr int amount = 4;
 auto generator = [&myIncreasingCounter]() {
     return myIncreasingCounter++;
 };
-const auto gen = lz::generate(generator, amount);
+auto gen = lz::generate(generator, amount);
 std::cout << gen << '\n';
 // Output: 0 1 2 3
 for (int i : gen) {
@@ -204,7 +204,7 @@ etc to `std::string`. If the container type is `std::string`, then the elements 
 they are accessed by value.
 ```cpp
 const std::vector<std::string> strings = {"hello", "world"};
-const auto join = lz::join(strings, ", ");
+auto join = lz::join(strings, ", ");
 std::cout << join << '\n';
 // Output: Hello, world
 
@@ -213,7 +213,7 @@ for (std::string& s : join) {
     // Process s...
 }
 const std::vector<int> ints = {1, 2, 3};
-const auto intJoin = lz::join(ints, ", ");
+auto intJoin = lz::join(ints, ", ");
 std::cout << intJoin << '\n';
 // Output: 1, 2, 3
 
@@ -236,7 +236,7 @@ std::vector<SomeStruct> s = {
     SomeStruct{"World"}
 };
 
-const auto mapper = lz::map(s, [](const SomeStruct& s) { return s.s; });
+auto mapper = lz::map(s, [](const SomeStruct& s) { return s.s; });
 std::cout << mapper << '\n';
 // Output: Hello World
 
@@ -252,7 +252,7 @@ Returns a random number `amount` of times.
 const float min = 0;
 const float max = 1;
 const size_t amount = 4;
-const auto rng = lz::random(min, max, amount);
+auto rng = lz::random(min, max, amount);
 std::cout << rng << '\n';
 // Output: random number between [0, 1] random number between [0, 1] random number between [0, 1] random number between [0, 1]
 
@@ -296,7 +296,7 @@ Splits a string on a given delimiter.
 ```cpp
 std::string toSplit = "Hello world ";
 std::string delim = " ";
-const auto splitter = lz::split(toSplit, std::move(delim));
+auto splitter = lz::split(toSplit, std::move(delim));
 std::cout << splitter << '\n';
 // Output: Hello world
 // 
@@ -310,7 +310,7 @@ for (std::string& substring : splitter) {
 Takes a certain range of elements/slices a range of elements/takes/drops elements while a certain predicate function returns `true`.
 ```cpp
 std::vector<int> seq = {1, 2, 3, 4, 5, 6};
-const auto takeWhile = lz::takeWhile(seq, [](const int i) { return i != 4; });
+auto takeWhile = lz::takeWhile(seq, [](const int i) { return i != 4; });
 std::cout << takeWhile << '\n';
 // Output: 1 2 3
 
@@ -319,7 +319,7 @@ for (int i : takeWhile) {
 }
 
 const size_t amount = 2;
-const auto take = lz::take(seq, amount);
+auto take = lz::take(seq, amount);
 std::cout << take << '\n';
 // Output: 1 2
 
@@ -327,7 +327,7 @@ for (int i : take) {
     // process i...
 }
 
-const auto slice = lz::slice(seq, 1, 4);
+auto slice = lz::slice(seq, 1, 4);
 std::cout << slice << '\n';
 // Output: 2 3 4
 
@@ -337,7 +337,7 @@ for (int i : slice) {
 
 constexpr std::size_t size = 4;
 std::array<int, size> arr = { 1, 1, 2, 1 };
-const auto dropped = lz::dropWhile(arr, [](const int i) { return i == 1; });
+auto dropped = lz::dropWhile(arr, [](const int i) { return i == 1; });
 std::cout << dropped << '\n';
 // output: 2 1
 
@@ -351,7 +351,7 @@ Skips `offset` values in every iteration. E.g. `lz::takeevery({1, 2, 3, 4, 5}, 2
 `{1, 3, 5}`.
 ```cpp
 std::vector<int> sequence = {1, 2, 3, 4, 5};
-const auto takeEvery = lz::takeEvery(sequence, 2);
+auto takeEvery = lz::takeEvery(sequence, 2);
 std::cout << takeEvery << '\n';
 // Output: 1 3 5
 
@@ -365,7 +365,7 @@ Can be used to only get the unique values in a sequence.
 ```cpp
 std::vector<int> vector = {5, 3, 2, 5, 6, 42, 2, 3, 56, 3, 1, 12, 3};
 // Operator== and operator< are required (std::adjacent_find (==) and std::is_sorted (<))
-const auto unique = lz::unique(vector);
+auto unique = lz::unique(vector);
 std::cout << unique << '\n';
 // Output: 1 2 3 4 5 6 12 42 56
 for (int i : unique) {
