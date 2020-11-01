@@ -1,6 +1,6 @@
 # Examples
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
-- [Affirm](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#affirm)
+- [Affirm (deprecated)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#affirm)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
 - [Except](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#except)
@@ -65,7 +65,6 @@ constexpr int size = 16;
 std::array<int, size> arr = lz::repeat(1, size).toArray<size>(); // Creates an array of 16 ones
 
 bool isAllSame = lz::toIter(arr) // Make an iter chain view object
-        .affirm(std::string("Sequence is not 1"), [](int i) { return i == 1; }) // If i is not 1, "Sequence is not 1" is thrown
         .take(size) // take 16 items
         .takeWhile([](int i) { return i == 1; }) // take while 1 is equal to 1 (always the case)
         .dropWhile([](int i) { return i != 1; }) // drop while 1 is not equal to 1 (never the case)
@@ -73,7 +72,7 @@ bool isAllSame = lz::toIter(arr) // Make an iter chain view object
         .all([](std::pair<int, int> i) { return i.second == 1; }); // Folds the sequence that returns whether all elements are equal to 1
 // isAllSame == true
 ```
-## Affirm
+## Affirm (deprecated)
 Checks the whole sequence for `predicate`. If predicate returns false, the exception given as parameter is thrown:
 ```cpp
 std::array<int, 4> array = {1, 2, 3, 4};
