@@ -662,7 +662,7 @@ auto selected = lz::select(range, selectors);
 ```
 
 ### Zip with
-Zips n containers and applies the function given as argument, containing each of the contains' value types:
+Zips n containers and applies the function given as argument, containing each of the containers' value types:
 ```cpp
 std::vector<int> v = {1,2,3};
 std::vector<int> v2 = {1,2,3};
