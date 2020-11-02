@@ -39,6 +39,7 @@
   - [Contains](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#contains)
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
+  - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
 
 ## Chaining
 For this feature, one must `#include <Lz/Lz.hpp>`. The following examples don't do anything special, but it's to give you an idea of how they work.
@@ -670,4 +671,11 @@ auto zipper = lz::zipWith([](int a, int b) { // a = v[n], b = v2[n]
     return a + b;
 }, v, v2).toVector();
 // zipper == std::vector<int>{2,4,6}
+```
+
+### Trim
+```cpp
+std::string toTrim = "\n\n   Hello world   \t\t";
+auto trimmed = lz::trim(toTrim, std::isspace, std::isspace); // first isspace is for beginning, last isspace is for endings
+// trimmed == "Hello world"
 ```
