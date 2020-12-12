@@ -236,31 +236,31 @@ struct PaymentBill {
     int id;
 };
 
-    std::vector<Customer> customers{
-        Customer{25},
-        Customer{1},
-        Customer{39},
-        Customer{103},
-        Customer{99},
-    };
-    std::vector<PaymentBill> paymentBills{
-        PaymentBill{25, 0},
-        PaymentBill{25, 2},
-        PaymentBill{25, 3},
-        PaymentBill{99, 1},
-        PaymentBill{2523, 52},
-        PaymentBill{2523, 53},
-    };
+std::vector<Customer> customers{
+    Customer{25},
+    Customer{1},
+    Customer{39},
+    Customer{103},
+    Customer{99},
+};
+std::vector<PaymentBill> paymentBills{
+    PaymentBill{25, 0},
+    PaymentBill{25, 2},
+    PaymentBill{25, 3},
+    PaymentBill{99, 1},
+    PaymentBill{2523, 52},
+    PaymentBill{2523, 53},
+};
 
-    auto joined = lz::joinWhere(customers, paymentBills,
-                                [](const Customer& p) { return p.id; }, // select customer id
-                                [](const PaymentBill& c) { return c.customerId; }, // select customer id here as well
-                                [](const Customer& p, const PaymentBill& c) { return std::make_tuple(p, c); }); // a match of corresponding customer id's has been found, create an object for e.g. tuple
+auto joined = lz::joinWhere(customers, paymentBills,
+                            [](const Customer& p) { return p.id; }, // select customer id
+                            [](const PaymentBill& c) { return c.customerId; }, // select customer id here as well
+                            [](const Customer& p, const PaymentBill& c) { return std::make_tuple(p, c); }); // a match of corresponding customer id's has been found, create an object for e.g. tuple
 
-    for (std::tuple<Customer, PaymentBill> join : joined) {
-        fmt::print("{} and {} are the same. The corresponding payment bill id is {}\n",
-                   std::get<0>(join).id, std::get<1>(join).customerId, std::get<1>(join).id);
-    }
+for (std::tuple<Customer, PaymentBill> join : joined) {
+    fmt::print("{} and {} are the same. The corresponding payment bill id is {}\n",
+               std::get<0>(join).id, std::get<1>(join).customerId, std::get<1>(join).id);
+}
 // output:
 // 25 and 25 are the same. The corresponding payment bill id is 0
 // 25 and 25 are the same. The corresponding payment bill id is 2
