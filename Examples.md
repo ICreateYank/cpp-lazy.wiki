@@ -1,6 +1,5 @@
 # Examples
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
-- [Affirm (deprecated)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#affirm-deprecated)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
 - [Except](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#except)
