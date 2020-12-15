@@ -1,4 +1,5 @@
 # Examples
+- [CartesianProduct](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#cartesian-product)
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
@@ -40,6 +41,32 @@
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
   - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
+
+## Cartesian product
+This iterator makes all the possible combinations of the entered iterables/iterators.
+```cpp
+std::vector<int> vec = {1, 2, 3};
+std::vector<char> chars = {'a', 'b', 'c'};
+
+auto cartesian = lz::cartesian(vec, chars);
+
+for (auto&& tup : cartesian) {
+    auto&& first = std::get<0>(tup);
+    auto&& snd = std::get<1>(tup);
+
+    fmt::print("{} {}\n", first, snd);
+}
+// Output:
+// 1 a
+// 1 b
+// 1 c
+// 2 a
+// 2 b
+// 2 c
+// 3 a
+// 3 b
+// 3 c
+```
 
 ## Chaining
 For this feature, one must `#include <Lz/Lz.hpp>`. The following examples don't do anything special, but it's to give you an idea of how they work.
