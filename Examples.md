@@ -1,12 +1,14 @@
 # Examples
 - [CartesianProduct](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#cartesian-product)
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
+- [Chunks](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chunks)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
 - [Except](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#except)
 - [Filter](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#filter)
 - [Flatten](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#flatten)
 - [Generate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#generate)
+- [GroupBy](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#group-by)
 - [Join](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#join)
 - [JoinWhere](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#join-where)
 - [Map](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#map)
@@ -100,29 +102,34 @@ bool isAllSame = lz::toIter(arr) // Make an iter chain view object
         .all([](std::pair<int, int> i) { return i.second == 1; }); // Folds the sequence that returns whether all elements are equal to 1
 // isAllSame == true
 ```
-## Affirm (deprecated)
-Checks the whole sequence for `predicate`. If predicate returns false, the exception given as parameter is thrown:
+
+## Chunks
+Chops a sequence in sequences of `chunkSize`.
 ```cpp
-std::array<int, 4> array = {1, 2, 3, 4};
-auto affirm = lz::affirm(array, std::logic_error("logic error"), [](const int i) {
-    // If i != 3, the value is returned. If i == 3, an exception is thrown
-    return i != 3;
-});
+std::vector<int> v = {1, 2, 3, 4, 5, 6, 7, 8};
+auto chunks = lz::chunks(v, 3);
 
-auto beg = affirm.begin();
-auto end = affirm.end();
-
-// With while loop, able to continue
-while (beg != end) {
-    try {
-        std::cout << *beg << '\n';
-    }
-    catch (const std::logic_error& err) {
-        std::cout << err.what() << '\n';
-    }
-    ++beg;
+for (auto&& chunk : chunked) {
+	fmt::print("This chunk has length {}\n", std::distance(chunk.begin(), chunk.end()));
+	for (const int i : chunk) {
+		fmt::print("{}\n", i);
+	}
 }
+
+// Output
+// This chunk has length 3
+// 1
+// 2
+// 3
+// This chunk has length 3
+// 4
+// 5
+// 6
+// This chunk has length 2
+// 7
+// 8
 ```
+
 ## Concatenate
 This iterator can be used to merge two or more containers together. The size of the arrays are 4 here, but they can be all have different sizes.
 ```cpp
@@ -224,6 +231,32 @@ std::cout << gen << '\n';
 for (int i : gen) {
     // Process i...
 }
+```
+
+## Group by
+Chops a sequence into chunks, given a predicate. If you do not want the sequence to be sorted, pass `false` as `sort` parameter to this function. This can be useful when you wants to sort it in descending order, or if you already know the sequence is sorted or maybe if you do not want it to be sorted at all. An operator `<` and `==` must exist for the type that is returned by the lambda predicate (`std::size_t` in this example (`s.length()`)).
+```cpp
+std::vector<std::string> vec = {
+	"hello", "hellp", "i'm", "done"
+};
+
+auto grouper = lz::groupBy(vec, [](const std::string& s) { return s.length(); });
+
+for (auto&& pair : grouper) {
+	fmt::print("String length group: {}\n", pair.first);
+	for (const auto& str : pair.second) {
+		fmt::print("{} belongs in group {}\n", pair.first, str);
+	}
+}
+
+// Output
+// String length group 3
+// i'm belongs in group 3
+// String length group 4
+// done belongs in group 4
+// String length group 5
+// hello belongs in group 5
+// hellp belongs in group 5
 ```
 
 ## Join
