@@ -1,6 +1,7 @@
 # Examples
 - [CartesianProduct](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#cartesian-product)
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
+- [ChunkIf](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chunk-if)
 - [Chunks](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chunks)
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
@@ -128,6 +129,22 @@ for (auto&& chunk : chunked) {
 // This chunk has length 2
 // 7
 // 8
+```
+
+## Chunk if
+Creates a sub-iterator based on a predicate.
+```cpp
+std::string s = "hello world; this is a message;";
+auto chunked = lz::chunkIf(s, [](const char c) { return c == ';'; });
+
+for (auto&& chunk : chunked) {
+	for (const std::string& substring : chunk) {
+		fmt::print("sub string = {}\n", chunked);
+	}
+}
+// Output
+// sub string = 'hello world'
+// sub string = ' this is a message'
 ```
 
 ## Concatenate
