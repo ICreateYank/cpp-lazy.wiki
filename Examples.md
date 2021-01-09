@@ -422,8 +422,8 @@ auto splitter = lz::split(toSplit, std::move(delim));
 std::cout << splitter << '\n';
 // Output: Hello world
 // 
-// If C++ 17 or higher, use for (std::string_view s : lz::split) else use for (std::string& substring : lz::split)
-for (std::string& substring : splitter) {
+// If C++ 17 or higher, use for (std::string_view s : lz::split) else use for (fmt::string_view substring : lz::split)
+for (fmt::string_view substring : splitter) {
     std::cout << substring << '\n';
 }
 ```
