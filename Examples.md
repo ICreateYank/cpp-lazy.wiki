@@ -486,7 +486,7 @@ for (int i : takeEvery) {
 Can be used to only get the unique values in a sequence.
 ```cpp
 std::vector<int> vector = {5, 3, 2, 5, 6, 42, 2, 3, 56, 3, 1, 12, 3};
-// Operator== and operator< are required (std::adjacent_find (==) and std::is_sorted (<))
+// Operator== and operator< are required (std::adjacent_find (==) and std::is_sorted (<)), or add a custom operator < in its second parameter
 auto unique = lz::unique(vector);
 std::cout << unique << '\n';
 // Output: 1 2 3 4 5 6 12 42 56
