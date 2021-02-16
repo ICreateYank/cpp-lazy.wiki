@@ -275,6 +275,25 @@ for (auto&& pair : grouper) {
 // String length group 5
 // hello belongs in group 5
 // hellp belongs in group 5
+
+fmt::print("\n");
+
+auto grouperDesc = lz::groupByDescending(vec, [](const std::string& s) { return s.length(); });
+for (auto&& pair : grouperDesc) {
+	fmt::print("String length group: {}\n", pair.first);
+	for (const auto& str : pair.second) {
+		fmt::print("{} belongs in group {}\n", pair.first, str);
+	}
+}
+/*String length group: 5
+ * 5 belongs in group hello
+ * 5 belongs in group hellp
+ * String length group: 4
+ * 4 belongs in group done
+ * String length group: 3
+ * 3 belongs in group i'm
+ * */
+
 ```
 
 ## Join
