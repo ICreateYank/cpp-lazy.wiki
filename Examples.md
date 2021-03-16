@@ -218,7 +218,7 @@ for (int i : filter) {
 ```
 
 ## Flatten
-This iterator can flatten any dimensional iterable. From 1D to 2D to 3D to 16D.
+This iterator can flatten any dimensional iterable. From 1D to 2D to 3D to 16D. This iterator is also bidirectional.
 ```cpp
 std::vector<std::vector<int>> vec = {{1,2,3},{},{4,5,6}};
 for (int i : lz::flatten(vec)) {
