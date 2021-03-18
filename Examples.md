@@ -823,9 +823,6 @@ auto range = lz::range(10); // { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 }
 auto selectors = { true, false, true, false, true, false, true, false, true, false };
 auto selected = lz::select(range, selectors);
 // selected == { 0, 2, 4, 6, 8 }
-// Converting to vector, because select returns a reference, and you cannot have a vector of references, you need to do:
-selected.toVector<int>();
-// selected.toVector(); would fail to compile
 ```
 
 ### Zip with
