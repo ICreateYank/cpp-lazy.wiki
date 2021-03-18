@@ -557,19 +557,7 @@ for (std::tuple<int&, int&> tup : lz::zip(a, b)) {
 
 ## To container
 Every sequence created by the `lz` library, has the following functions: `toVector`, `to`, `toArray`, `toMap` and 
-`toUnorderedMap`. Every overload can specify additional template parameters such as `Allocator`. Important: if you have, say a vector of pointers:
-```cpp
-std::vector<int*> ptrs = /*...*/;
-```
-and you want to convert it to another vector, you can do it two ways:
-```cpp
-auto mapper = lz::map(ptrs, [](int* i) { return i; });
-auto vec = mapper.toVector(); // Creates std::vector<int*>, but maybe you don't want this
-auto vec = mapper.toVector<int>(); // Creates copy: std::vector<int>
-```
-This can be useful when e.g. the lambdea in map in the above example, returned references and then you wanted to make a vector of it: you cannot. You simply must either set the return value of the lambda to the value type (not the reference type) or you must simply call `toVector<sometype>()` instead of `toVector()`.
-
-Examples:
+`toUnorderedMap`. Every overload can specify additional template parameters such as `Allocator`. Examples:
 ```cpp
 char c = 'a';
 auto generator = lz::generate([&c]() {
