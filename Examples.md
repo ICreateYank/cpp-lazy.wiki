@@ -6,6 +6,7 @@
 - [Concatenate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concatenate)
 - [Enumerate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#enumerate)
 - [Except](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#except)
+- [Exclude](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#exclude)
 - [Filter](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#filter)
 - [Flatten](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#flatten)
 - [Generate](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#generate)
@@ -28,14 +29,12 @@
   - [Sum to](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#sum-to)
   - [Unlines](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#unlines)
   - [Lines](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#lines)
-  - [Transform accumulate (< C++ 17 only)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#transform-accumulate)
   - [Pairwise](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#pairwise)
   - [As](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#as)
   - [First or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#first-or-default)
   - [Last or default](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-or-default)
   - [Position](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#position)
   - [Filter map](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#filter-map)
-  - [String replace](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#string-replace)
   - [Reverse](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#reverse)
   - [Concat as string view (C++17 or higher)](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#concat-as-string-view)
   - [Last, first](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#last-first)
@@ -203,6 +202,14 @@ for (int i : lz::except(values, toExcept)) {
 // yields (container element by reference if '&' is used):
 // 1
 // 5
+```
+
+## Exclude
+Excludes indexes `[from, to)`.
+```cpp
+std::vector<int> vec = {1, 2, 3, 4, 5};
+fmt::print("{}\n", lz::exclude(vec, 2, 4)); // Exclude idx 2 to idx 4 [2, 4). Index [2, 3] is excluded
+// output: 1, 2, 5
 ```
 
 ## Filter
@@ -662,15 +669,6 @@ std::string string = "aa\nbb\nbb";
 auto lines = lz::lines(string).toVector(); // lines == std::vector<std::string>{"aa", "bb", "bb"}
 ```
 
-### Transform accumulate
-If you have less than C++17, you can use this function, otherwise it will be deprecated (use `std::transform_reduce`)
-```cpp
-std::vector<std::string> s = {"hello", "world", "!"};
-size_t totalSize = lz::transAccumulate(s, 0U, [](size_t i, const std::string& s) {
-    return i + s.size();
-}); // totalSize == 11
-```
-
 ### Pairwise
 ```cpp
 std::vector<int> ints = {1, 2, 3, 4};
@@ -761,19 +759,6 @@ auto f = lz::filterMap(s,
                        [](const char c) { return static_cast<bool>(std::isdigit(c)); }, // if this is true...
                        [](const char c) { return static_cast<int>(c - '0'); }); // return this
 // f == { 1, 2, 3, 3, 5 };
-```
-
-### String replace
-```cpp
-std::string myString = "picture.jpg";
-lz::strReplace(myString, ".jpg", ".jpeg");
-// myString == "picture.jpeg"
-// myString.length() == std::strlen("picture.jpeg")
-
-myString = "picture.png.png";
-lz::strReplaceAll(myString, ".png", ".jpeg");
-// myString == "picture.jpeg.jpeg"
-// myString.length() == std::strlen("picture.jpeg.jpeg")
 ```
 
 ### Reverse
