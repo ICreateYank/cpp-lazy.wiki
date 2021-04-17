@@ -23,6 +23,7 @@
 - [Unique](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#unique)
 - [Zip](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip)
 - [To container](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#to-container)
+- [Equal](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#equal)
 - [FunctionTools](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#function-tools)
   - [Mean](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#mean)
   - [Median](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#median)
@@ -631,6 +632,13 @@ for (std::pair<char, char> pair : map) {
 // c b
 // d c
 // e d
+```
+
+## Equal
+This funciton is automatically included when including a `lz` `.hpp` file. Example:
+```cpp
+lz::equal(lz::range(30), lz::range(30)); // true
+lz::notEqual(lz::range(30), lz::range(31)); // true
 ```
 
 ## Function tools
