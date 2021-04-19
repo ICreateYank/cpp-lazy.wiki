@@ -635,7 +635,7 @@ for (std::pair<char, char> pair : map) {
 ```
 
 ## Equal
-This funciton is automatically included when including a `lz` `.hpp` file. Example:
+These functions are automatically included when including a `lz` `.hpp` file. Example:
 ```cpp
 lz::equal(lz::range(30), lz::range(30)); // true
 lz::notEqual(lz::range(30), lz::range(31)); // true
