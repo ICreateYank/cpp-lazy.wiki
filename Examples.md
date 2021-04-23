@@ -432,6 +432,9 @@ std::cout << rng << '\n';
 for (float i : rng) {
     // process i...
 }
+
+// You could also use:
+int myRandomInt = rng.nextRandom();
 ```
 
 ## Range
