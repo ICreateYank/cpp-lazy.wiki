@@ -197,6 +197,7 @@ Excepts/skips elements in container `iterable`, contained by `toExcept`, e.g. `l
 std::vector<int> values = {1, 2, 3, 4, 5};
 std::vector<int> toExcept = {2, 3, 4};
 
+std::sort(toExcept.begin(), toExcept.end()); // Always sort before creating except object
 for (int i : lz::except(values, toExcept)) {
     std::cout << i << '\n';
 }
