@@ -1,4 +1,5 @@
 # Examples
+- [Important note](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#important-note)
 - [CartesianProduct](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#cartesian-product)
 - [Chaining](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chaining)
 - [ChunkIf](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#chunk-if)
@@ -44,6 +45,34 @@
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
   - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
+
+# Important note
+To garantee the best performance, some iterators have custom `next`/`distance` implementations. If you use these functions, please be sure to do it as follows:
+```cpp
+auto view = lz::chunks(array, 3);
+// Calculate distance:
+using std::distance; using lz::distance;
+auto distance = distance(view.begin(), view.end());
+
+// Get nth element:
+using std::next; using lz::next;
+auto nth = next(view.begin(), 4);
+```
+
+What's also important is that there are 2 iterators that are not safe to return from a function. Those are the `RepeatIterator`, created by `lz::repeat` `StringSplitter` created by `lz::split`. This therefore, is illegal in C++:
+```cpp
+auto foo() {
+    return lz::split(std::string("hello, world!"), ", ");
+}
+
+auto bar() {
+    return lz::repeat('a', 30);
+}
+
+auto f = foo(); // dangling reference
+auto b = bar(); // dangling reference
+```
+After storing the result of these functions, the variables will contain dangling references.
 
 ## Cartesian product
 This iterator makes all the possible combinations of the entered iterables/iterators.
