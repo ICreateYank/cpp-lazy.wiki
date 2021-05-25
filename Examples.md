@@ -499,11 +499,13 @@ Splits a string on a given delimiter.
 ```cpp
 std::string toSplit = "Hello world ";
 std::string delim = " ";
+// Alternative: lz::split(toSplit, ' ') (using a char is faster, so use it whenever possible)
 auto splitter = lz::split(toSplit, std::move(delim));
 std::cout << splitter << '\n';
 // Output: Hello world
 // 
 // If C++ 17 or higher, use for (std::string_view s : lz::split) else use for (fmt::string_view substring : lz::split)
+// If LZ_STANDALONE is defined, use std::string
 for (fmt::string_view substring : splitter) {
     std::cout << substring << '\n';
 }
