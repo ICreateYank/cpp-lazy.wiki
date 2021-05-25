@@ -282,14 +282,14 @@ for (int i : gen) {
 ```
 
 ## Group by
-Chops a sequence into chunks, given a predicate. If you do not want the sequence to be sorted, pass `false` as `sort` parameter to this function. This can be useful when you wants to sort it in descending order, or if you already know the sequence is sorted or maybe if you do not want it to be sorted at all. An operator `<` and `==` must exist for the type that is returned by the lambda predicate (`std::size_t` in this example (`s.length()`)).
+Chops a sequence into chunks, given a predicate.
 ```cpp
 std::vector<std::string> vec = {
 	"hello", "hellp", "i'm", "done"
 };
-
+// Sort first
 std::sort(vec.begin(), vec.end(), [](const std::string& a, const std::string& b) { return a.length() < b.length(); });
-auto grouper = lz::groupBy(vec, [](const std::string& s) { return s.length(); });
+auto grouper = lz::groupBy(vec, [](const std::string& a, const std::string& b) { return a.length() == b.length(); });
 
 for (auto&& pair : grouper) {
 	fmt::print("String length group: {}\n", pair.first);
