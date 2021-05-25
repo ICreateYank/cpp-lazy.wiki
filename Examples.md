@@ -291,10 +291,10 @@ std::vector<std::string> vec = {
 std::sort(vec.begin(), vec.end(), [](const std::string& a, const std::string& b) { return a.length() < b.length(); });
 auto grouper = lz::groupBy(vec, [](const std::string& a, const std::string& b) { return a.length() == b.length(); });
 
-for (auto&& pair : grouper) {
-	fmt::print("String length group: {}\n", pair.first);
+for (auto&& pair : grouperDesc) {
+	fmt::print("String length group: {}\n", pair.first.length());
 	for (const auto& str : pair.second) {
-		fmt::print("{} belongs in group {}\n", pair.first, str);
+		fmt::print("{} belongs in group {}\n", pair.first.length(), str);
 	}
 }
 
@@ -313,9 +313,9 @@ fmt::print("\n");
 std::sort(vec.begin(), vec.end(), [](const std::string& a, const std::string& b) { return a.length() > b.length(); });
 auto grouperDesc = lz::groupBy(vec, [](const std::string& a, const std::string& b) { return a.length() == b.length(); });
 for (auto&& pair : grouperDesc) {
-	fmt::print("String length group: {}\n", pair.first);
+	fmt::print("String length group: {}\n", pair.first.length());
 	for (const auto& str : pair.second) {
-		fmt::print("{} belongs in group {}\n", pair.first, str);
+		fmt::print("{} belongs in group {}\n", pair.first.length(), str);
 	}
 }
 /*String length group: 5
