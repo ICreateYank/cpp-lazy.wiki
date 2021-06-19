@@ -45,6 +45,7 @@
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
   - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
+  - [Keys, Values]
 
 # Important note
 To garantee the best performance, some iterators have custom `next`/`distance` implementations. If you use these functions, please be sure to do it as follows:
@@ -868,4 +869,12 @@ auto zipper = lz::zipWith([](int a, int b) { // a = v[n], b = v2[n]
 std::string toTrim = "\n\n   Hello world   \t\t";
 auto trimmed = lz::trim(toTrim, std::isspace, std::isspace); // first isspace is for beginning, last isspace is for endings
 // trimmed == "Hello world"
+```
+
+### Keys, values
+Returns the first (keys) or second (values) from a tuple-like interface, using `std::get`.
+```cpp
+std::map<int, int> myMap = {{1, 2}, {2, 3}, {3, 4}};
+std::vector<int> values = lz::values(myMap).toVector(); // {2, 3, 4}
+std::vector<int> keys = lz::keys(myMap).toVector(); // {1, 2, 3}
 ```
