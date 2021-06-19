@@ -877,4 +877,9 @@ Returns the first (keys) or second (values) from a tuple-like interface, using `
 std::map<int, int> myMap = {{1, 2}, {2, 3}, {3, 4}};
 std::vector<int> values = lz::values(myMap).toVector(); // {2, 3, 4}
 std::vector<int> keys = lz::keys(myMap).toVector(); // {1, 2, 3}
+
+// This would also work:
+std::vector<std::tuple<int, int>> myVec = {{1, 2}, {2, 3}, {3, 4}};
+std::vector<int> values = lz::values(myVec).toVector(); // {2, 3, 4}
+std::vector<int> keys = lz::keys(myVec).toVector(); // {1, 2, 3}
 ```
