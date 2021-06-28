@@ -382,7 +382,7 @@ std::vector<PaymentBill> paymentBills{
     PaymentBill{2523, 53},
 };
 
-/* This is not necessary, however, this will improve performance, since the second sequence will always be sorted.
+/* This is not necessary, however, this will improve performance, because the second sequence should be sorted.
  * Use of lz::length(customers) > lz::length(paymentBills) is also possible of course.
  * */
 if (std::distance(customers.begin(), customers.end()) > std::distance(paymentBills.begin(), paymentBills.end())) {
@@ -672,7 +672,6 @@ for (std::pair<char, char> pair : map) {
 These functions are automatically included when including a `lz` `.hpp` file. Example:
 ```cpp
 lz::equal(lz::range(30), lz::range(30)); // true
-lz::notEqual(lz::range(30), lz::range(31)); // true
 ```
 
 ## Function tools
@@ -730,24 +729,23 @@ auto floats = lz::as<float>(ints);
 ### First or default
 Returns the first occurence in a sequence, given either by a search value or search predicate.
 ```cpp
-std::vector<std::string> s = {"hello world!", "what's up"};
 std::string toFind = "hel";
 std::string def = "default";
 
-toFind = lz::firstOrDefault(s, toFind, def);
+toFind = lz::findFirstOrDefault(s, toFind, def);
 // toFind == "default"
-        
-toFind = lz::firstOrDefault(s, toFind, def);
-// toFind == "hello world!"
 
-def = ' ';
-toFind = lz::firstOrDefaultIf(s, [](const std::string& s) {
-    return s.find('!') != std::string::npos;
+toFind = "hello";
+toFind = lz::findFirstOrDefault(s, toFind, def);
+// toFind == "hello"
+
+toFind = lz::findFirstOrDefaultIf(s, [](const std::string& s) {
+    return s.find('\'') != std::string::npos; // ' is present in the sequence
 }, def);
-// toFind == "hello world!"
+// toFind == "what's"
 
-toFind = lz::firstOrDefaultIf(s, [](const std::string& s) {
-    return s.find('z') != std::string::npos;
+toFind = lz::findFirstOrDefaultIf(s, [](const std::string& s) {
+    return s.find('z') != std::string::npos; // z is not present in the sequence
 }, "default");
 // toFind == "default"
 ```
@@ -755,22 +753,25 @@ toFind = lz::firstOrDefaultIf(s, [](const std::string& s) {
 ### Last or default
 Returns the last occurence in a sequence, given either by a search value or search predicate.
 ```cpp
-std::vector<std::string> s = {"hello world", "what's up", "\'\'"};
-std::string toFind = "hel";
-std::string def = "default";
+s = {"hello world", "what's up"};
+toFind = "hel";
+def = "default";
 
-toFind = lz::lastOrDefault(s, toFind, def);
+toFind = lz::findLastOrDefault(s, toFind, def);
 // toFind == "default"
 
-toFind = lz::lastOrDefaultIf(s, [](const std::string& s) {
+toFind = "what's up";
+// toFind == "what's up"
+
+toFind = lz::findLastOrDefaultIf(s, [](const std::string& s) {
     return s.find('\'') != std::string::npos;
 }, def);
-// toFind == "\'\'", toFind != "what's up"
+// toFind == "what's up"
 
-toFind = lz::lastOrDefaultIf(s, [](const std::string& s) {
+toFind = lz::findLastOrDefaultIf(s, [](const std::string& s) {
     return lz::contains(s, 'q');
 }, def);
-// toFind == "default"
+// toFind == def
 ```
 
 ### Position
