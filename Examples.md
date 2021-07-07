@@ -46,6 +46,7 @@
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
   - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
   - [Keys, Values](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#keys-values)
+  - [trimString](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trimString)
 
 # Important note
 To garantee the best performance, some iterators have custom `next`/`distance` implementations. If you use these functions, please be sure to do it as follows:
@@ -883,4 +884,13 @@ std::vector<int> keys = lz::keys(myMap).toVector(); // {1, 2, 3}
 std::vector<std::tuple<int, int>> myVec = {{1, 2}, {2, 3}, {3, 4}};
 std::vector<int> values = lz::values(myVec).toVector(); // {2, 3, 4}
 std::vector<int> keys = lz::keys(myVec).toVector(); // {1, 2, 3}
+```
+
+### TrimString
+Trims a `std::string` front and end using the function `std::isspace`. It skips all of the leading spaces/newlines/tabs and trailing spaces/newlines/tabs. Note, when using `operator<<` to print this view, please be aware that a standard delimiter of `' '` is used. If you want to disable this, then instead use `stream << trimmed.toString()`.
+```cpp
+std::string trimMe = "\t\t\nhello world.   ";
+fmt::print("{}\n", trimMe.toString());
+// Output: 
+// 'hello world.'
 ```
