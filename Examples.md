@@ -45,7 +45,7 @@
   - [Select](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#select)
   - [Zip with](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#zip-with)
   - [Trim](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#trim)
-  - [Keys, Values](https://github.com/MarcDirven/cpp-lazy/wiki/keys-values)
+  - [Keys, Values](https://github.com/MarcDirven/cpp-lazy/wiki/Examples#keys-values)
 
 # Important note
 To garantee the best performance, some iterators have custom `next`/`distance` implementations. If you use these functions, please be sure to do it as follows:
