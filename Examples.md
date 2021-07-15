@@ -667,6 +667,20 @@ for (std::pair<char, char> pair : map) {
 // c b
 // d c
 // e d
+
+std::vector<char> copyToVec;
+using lz::distance; using std::distance; // optional
+copyToVec.reserve(distance(generator.begin(), generator.end())); // optional
+generator.copyTo(std::back_inserter(copyToVec));
+// copyToVec = {a, b, c, d}
+
+std::vector<int> transformToVec;
+using lz::distance; using std::distance; // optional
+copyToVec.reserve(distance(generator.begin(), generator.end())); // optional
+generator.transformTo(std::back_inserter(copyToVec), [](const char i) {
+    return i + 1;
+});
+// transformToVec = {b, c, d, e}
 ```
 
 ## Equal
