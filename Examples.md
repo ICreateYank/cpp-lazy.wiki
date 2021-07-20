@@ -681,6 +681,14 @@ generator.transformTo(std::back_inserter(transformToVec), [](const char i) {
     return i + 1;
 });
 // transformToVec = {b, c, d, e}
+
+// Must match a constructor of template parameter Container (in this case std::vector)
+std::vector<int> anotherWay(10);
+auto iter = lz::toIter(anotherWay).map([](int i) { return i + 1; });
+// C++17
+auto cpy = iter.to<std::vector<long>>(std::execution::seq, 100); // cpy = std::vector<long> {1,2,3,4,5,6,7,8,9} with size = 100
+// pre c++17
+auto cpy = iter.to<std::vector<long>>(100); // cpy = std::vector<long> {1,2,3,4,5,6,7,8,9} with size = 100
 ```
 
 ## Equal
