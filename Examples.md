@@ -657,6 +657,7 @@ for (std::pair<char, char> pair : map) {
 // d c
 // e d
 
+c = 'a';
 // To unordered_map
 std::map<char, char> map = generator.toUnorderedMap([](const char c) { return static_cast<char>(c + 1); });
 for (std::pair<char, char> pair : map) {
@@ -668,12 +669,14 @@ for (std::pair<char, char> pair : map) {
 // d c
 // e d
 
+c = 'a';
 std::vector<char> copyToVec;
 using lz::distance; using std::distance; // optional
 copyToVec.reserve(distance(generator.begin(), generator.end())); // optional
 generator.copyTo(std::back_inserter(copyToVec));
 // copyToVec = {a, b, c, d}
 
+c = 'a';
 std::vector<int> transformToVec;
 using lz::distance; using std::distance; // optional
 transformToVec.reserve(distance(generator.begin(), generator.end())); // optional
@@ -682,6 +685,7 @@ generator.transformTo(std::back_inserter(transformToVec), [](const char i) {
 });
 // transformToVec = {b, c, d, e}
 
+c = 'a';
 // Must match a constructor of template parameter Container (in this case std::vector)
 std::vector<int> anotherWay(10);
 auto iter = lz::toIter(anotherWay).map([](int i) { return i + 1; });
