@@ -53,12 +53,16 @@ To garantee the best performance, some iterators have custom `next`/`distance` i
 ```cpp
 auto view = lz::chunks(array, 3);
 // Calculate distance:
-using std::distance; using lz::distance;
-auto distance = distance(view.begin(), view.end());
+auto distance = view.distance(); // or view.size();
+// Or
+// using std::distance; using lz::distance;
+// auto distance = distance(view.begin(), view.end());
 
 // Get nth element:
-using std::next; using lz::next;
-auto nth = next(view.begin(), 4);
+auto nth = view.next(4);
+// Or
+// using std::next; using lz::next;
+// auto nth = next(view.begin(), 4);
 ```
 
 If, for some reason, you do not wish do do this, then be sure to use `lz::next/lz::distance` for the following iterators:
@@ -134,7 +138,7 @@ std::vector<int> v = {1, 2, 3, 4, 5, 6, 7, 8};
 auto chunks = lz::chunks(v, 3);
 
 for (auto&& chunk : chunked) {
-	fmt::print("This chunk has length {}\n", std::distance(chunk.begin(), chunk.end()));
+	fmt::print("This chunk has length {}\n", chunk.distance())); // Or chunk.size()
 	for (const int i : chunk) {
 		fmt::print("{}\n", i);
 	}
@@ -383,9 +387,6 @@ std::vector<PaymentBill> paymentBills{
     PaymentBill{2523, 53},
 };
 
-/* This is not necessary, however, this will improve performance, because the second sequence should be sorted.
- * Use of lz::length(customers) > lz::length(paymentBills) is also possible of course.
- * */
 if (std::distance(customers.begin(), customers.end()) > std::distance(paymentBills.begin(), paymentBills.end())) {
         std::sort(paymentBills.begin(), paymentBills.end(), [](const PaymentBill& a, const PaymentBill& b) { return a.customerId < b.customerId; });
 	auto joined = lz::joinWhere(customers, paymentBills,
@@ -671,15 +672,13 @@ for (std::pair<char, char> pair : map) {
 
 c = 'a';
 std::vector<char> copyToVec;
-using lz::distance; using std::distance; // optional
-copyToVec.reserve(distance(generator.begin(), generator.end())); // optional
+copyToVec.reserve(generator.size()); // optional
 generator.copyTo(std::back_inserter(copyToVec));
 // copyToVec = {a, b, c, d}
 
 c = 'a';
 std::vector<int> transformToVec;
-using lz::distance; using std::distance; // optional
-transformToVec.reserve(distance(generator.begin(), generator.end())); // optional
+transformToVec.reserve(generator.size()); // optional
 generator.transformTo(std::back_inserter(transformToVec), [](const char i) {
     return i + 1;
 });
