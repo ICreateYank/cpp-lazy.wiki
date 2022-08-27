@@ -1,1 +1,1 @@
-The iterators are (with some exceptions) by reference. All iterators contain a `ostream<<` operator to print all the values of the iterator. This is also compatible with `fmt::print` and `fmt::format` (if `LZ_STANDALONE` is not defined). The iterator also contains a toString function. If you have C++17 or higher and the compiler implements execution, then certain functions have an extra parameter execution, to set its execution policy for parallel processing. See CppReference. For examples see [here](https://github.com/MarcDirven/cpp-lazy/wiki/Examples)
+Nothing to see here.
